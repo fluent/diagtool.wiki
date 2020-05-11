@@ -45,7 +45,7 @@ https://docs.fluentd.org/installation/before-install
 
 ## OS parameters and enviroments
 #### os_env.output
-The netstat_n.output has the command output of 'hostnamectl' which contains the OS and kernel version. 
+The os_env.output has the command output of 'hostnamectl' which contains the OS and kernel version. 
 #### netstat_n.output
 The netstat_n.output has the command output of 'netstat -n'. The output is used to confirm the network connectivity between td-agent forwarder and aggregator. By default, the mask function is applied to the netstat_n.output in order to sanitize the hostname(FQDN) and IP addresses. 
 
