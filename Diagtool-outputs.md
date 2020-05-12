@@ -33,27 +33,32 @@ The directory tree would be:
 #### diagtool.output
 The diagtool.output contains the output of diagtool. There are information like what files and directories are collected, the results of validation and which files are masked by diagtool.
 ## Output required to confirm mandatory requirements
+There are mandatory requirements when users perform installation. The diagtool collects the information regarding mandatory requirements and validate if they are set as expected.  
 #### ntp_info.output
-The ntp_info.output has the command output of 'chronyc sources' to check if the NTP is set and the connection is correctly established. The NTP is one of the mandatory requirements described in before installation steps.  
-https://docs.fluentd.org/installation/before-install
+The 'ntp_info.output' has the command output of 'chronyc sources' to check if the NTP is set and the connection is correctly established.   
 #### ulimit_n.output
-The ulimit_n.output holds the command output of 'ulimit -n'. The maximum number of file descriptor is also mandatory requirements described in before installation steps and the output should be larger than '65535'. The parameters are validated within the diagtool and the validation results are stated in command output and 'diagtool.output'.  
+The 'ulimit_n.output' holds the command output of 'ulimit -n'. The maximum number of file descriptor is also mandatory requirements described in before installation steps and the output should be larger than '65535'. The parameters are validated within the diagtool and the validation results are stated in command output and 'diagtool.output'.  
 https://docs.fluentd.org/installation/before-install
 #### etc/sysctl.conf
-The etc/sysctl.conf contains the information regarding network kernel parameters. The required parameters are also described in before installation steps. The parameters are validated as well as ulimit and the validation results are stated in command output and 'diagtool.output'.  
+The information described in 'etc/sysctl.conf' provides the information regarding network kernel parameters. The required parameters are also described in before installation steps. The parameters are validated as well as ulimit and the validation results are stated in command output and 'diagtool.output'.  
 https://docs.fluentd.org/installation/before-install
 
-## OS parameters and enviroments
+## OS Information
 #### os_env.output
-The os_env.output has the command output of 'hostnamectl' which contains the OS and kernel version. 
+The 'os_env.output' has the command output of 'hostnamectl' which contains the OS and kernel version. 
 #### netstat_n.output
-The netstat_n.output has the command output of 'netstat -n'. The output is used to confirm the network connectivity between td-agent forwarder and aggregator. By default, the mask function is applied to the netstat_n.output in order to sanitize the hostname(FQDN) and IP addresses. 
+The 'netstat_n.output' has the command output of 'netstat -n'. The output is used to confirm if the network connection between td-agent plugins are established. When mask option is enabled, the diagtool generate mask for 'netstat_n.output.mask' in order to sanitize sensitive information such as hostname(FQDN) and IP addresses. 
+#### var/log/messages
+The 'messages' file contains log of OS. The 'messages' files hold the sensitive information so that the mask function would be applied on them if the function is enabled.  
+#### CPU usage(TBD)
+#### Memory usage(TBD)
 
-## TD-Agent 
+## TD-Agent Information
 #### td-agent_env.output
-The netstat_n.output has the command output of 'systemctl cat td-agent' which contains the path of log and config files. Since the path of log and config files may differ from default, the diagtool also uses td-agent_env.output to automatically specify the path.
+The td-agent_env.output has the command output of 'systemctl cat td-agent' which contains the path of log and config files. Since the path of log and config files may differ from default, the diagtool also uses td-agent_env.output to automatically specify the path.
 
-#### etc/td-agent/td-agent.conf
+#### {path to td-agent.conf}/td-agent.conf (default: etc/td-agent/td-agent.conf)
+The configuration file allows the user to control the input and output behavior of Fluentd by (1) selecting input and output plugins and (2) specifying the plugin parameters. The file is required for Fluentd to operate properly. 
 
-
+#### {path to td-agent.log}/td-agent.log (default: var/log/td-agent.log)
  
