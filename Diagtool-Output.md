@@ -29,6 +29,22 @@ The directory tree would be:
             |-- td-agent.log-20200508.mask
             `-- td-agent.log.mask
 ```
+When mask option is enabled, the mask function will be applied to followed files. The validation function will be applied to the files which includes the information regarding mandatory requirements during installation.  
+
+| filename | mask | validation |
+| --- | --- | --- |
+| diagtool.output | NA | NA | 
+| ntp_info.output | NA | NA |
+| ulimit_n.output | NA | yes |
+| etc/sysctl.conf | NA | yes |
+| os_env.output | yes | NA | 
+| netstat_n.output | yes | NA |
+| var/log/messages | yes | NA |
+| td-agent_env.output | NA | NA |
+| td-agent.conf | yes | NA | 
+| td-agent.log | yes | NA | 
+
+
 ## Diagtool Log
 #### diagtool.output
 The diagtool.output contains the output of diagtool. There are information like what files and directories are collected, the results of validation and which files are masked by diagtool.
